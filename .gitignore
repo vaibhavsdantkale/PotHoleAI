@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+frontend/dist/
+frontend/build/
+target/
+backend/target/
+
+# Python environments & cache
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+ai-service/.venv/
+ai-service/__pycache__/
+
+# Environment variables & secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+frontend/.env
+backend/.env
+ai-service/.env
+*.pem
+*.key
+
+# Uploaded files & temporary data
+uploads/
+backend/uploads/
+ai-service/temp/
+ai-service/processed/
+
+# Large AI model weights (keep outside Git; see ai-service/models/README.md)
+*.pt
+*.pth
+*.onnx
+*.weights
+*.engine
+!ai-service/models/.gitkeep
+
+# IDE & OS files
+.vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+logs/
+*.log
