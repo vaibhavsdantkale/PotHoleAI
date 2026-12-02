@@ -30,7 +30,15 @@ import { CardSkeleton } from '../components/Skeletons';
 import { SeverityBadge, StatusBadge } from '../components/Badges';
 import { adminAPI } from '../services/api';
 import { useCountUp } from '../hooks/useCountUp';
-import { staggerContainer, staggerItem, pageTransition } from '../animations/variants';
+import {
+  staggerContainer,
+  staggerItem,
+  pageTransition,
+  fadeInUp,
+  cardHover,
+  listRowVariants,
+  EASING,
+} from '../animations/variants';
 
 const PIE_COLORS = {
   HIGH: '#dc2626',
@@ -43,8 +51,8 @@ function AdminStatCard({ label, value, suffix = '', icon: Icon, color = 'text-[#
   return (
     <motion.div
       variants={staggerItem}
-      whileHover={{ y: -3 }}
-      className="bg-white rounded-2xl border border-slate-200 p-5 shadow-civic"
+      whileHover={cardHover}
+      className="bg-white rounded-2xl border border-slate-200 p-5 shadow-civic hover:shadow-civic-lg transition-shadow"
     >
       <div className="flex items-center justify-between">
         <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -150,9 +158,17 @@ export function AdminDashboardPage() {
 
         {/* Charts Grid */}
         {analytics && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6"
+          >
             {/* Monthly Trends */}
-            <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-civic">
+            <motion.div
+              variants={staggerItem}
+              className="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-civic"
+            >
               <h3 className="text-sm font-bold text-[#0f2342] mb-4">
                 Monthly Complaint &amp; Resolution Trends
               </h3>
@@ -185,10 +201,13 @@ export function AdminDashboardPage() {
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
-            </div>
+            </motion.div>
 
             {/* Severity Distribution */}
-            <div className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-civic">
+            <motion.div
+              variants={staggerItem}
+              className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-civic"
+            >
               <h3 className="text-sm font-bold text-[#0f2342] mb-4">
                 Severity Distribution
               </h3>
@@ -217,10 +236,13 @@ export function AdminDashboardPage() {
                   </PieChart>
                 </ResponsiveContainer>
               </div>
-            </div>
+            </motion.div>
 
             {/* Area-wise Reports */}
-            <div className="lg:col-span-12 bg-white rounded-2xl border border-slate-200 p-5 shadow-civic">
+            <motion.div
+              variants={staggerItem}
+              className="lg:col-span-12 bg-white rounded-2xl border border-slate-200 p-5 shadow-civic"
+            >
               <h3 className="text-sm font-bold text-[#0f2342] mb-4">
                 Area-Wise Reports in Kalaburagi
               </h3>
@@ -240,12 +262,17 @@ export function AdminDashboardPage() {
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         )}
 
         {/* Recent Queue */}
-        <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-civic space-y-4">
+        <motion.div
+          variants={fadeInUp}
+          initial="hidden"
+          animate="visible"
+          className="bg-white rounded-2xl border border-slate-200 p-5 shadow-civic space-y-4"
+        >
           <div className="flex items-center justify-between">
             <h3 className="text-base font-bold text-[#0f2342]">
               Latest Citizen Reports
@@ -269,8 +296,15 @@ export function AdminDashboardPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {recentReports.map((r) => (
-                  <tr key={r.complaintId} className="hover:bg-slate-50">
+                {recentReports.map((r, idx) => (
+                  <motion.tr
+                    key={r.complaintId}
+                    custom={idx}
+                    variants={listRowVariants}
+                    initial="hidden"
+                    animate="visible"
+                    className="hover:bg-slate-50 transition-colors"
+                  >
                     <td className="px-4 py-3 font-bold text-[#0f2342]">
                       {r.complaintId}
                     </td>
@@ -292,12 +326,12 @@ export function AdminDashboardPage() {
                         Inspect &rarr;
                       </Link>
                     </td>
-                  </tr>
+                  </motion.tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </div>
+        </motion.div>
       </motion.div>
     </DashboardLayout>
   );

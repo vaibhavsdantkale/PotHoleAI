@@ -22,7 +22,7 @@ function createSeverityIcon(severity, isNew = false) {
             ? `<span class="marker-pulse" style="position:absolute;width:28px;height:28px;border-radius:9999px;background:${color};opacity:0.45;"></span>`
             : ''
         }
-        <span style="position:relative;width:16px;height:16px;border-radius:9999px;background:${color};border:3px solid #ffffff;box-shadow:0 2px 8px rgba(15,35,66,0.35);"></span>
+        <span class="marker-dot" style="position:relative;width:16px;height:16px;border-radius:9999px;background:${color};border:3px solid #ffffff;box-shadow:0 2px 8px rgba(15,35,66,0.35);"></span>
       </div>
     `,
     iconSize: [28, 28],
@@ -36,7 +36,7 @@ const selectionIcon = L.divIcon({
   html: `
     <div style="position:relative;width:32px;height:32px;display:flex;align-items:center;justify-content:center;">
       <span class="marker-pulse" style="position:absolute;width:30px;height:30px;border-radius:9999px;background:#f97316;opacity:0.4;"></span>
-      <span style="position:relative;width:18px;height:18px;border-radius:9999px;background:#0f2342;border:3px solid #f97316;box-shadow:0 3px 10px rgba(0,0,0,0.35);"></span>
+      <span class="marker-dot" style="position:relative;width:18px;height:18px;border-radius:9999px;background:#0f2342;border:3px solid #f97316;box-shadow:0 3px 10px rgba(0,0,0,0.35);"></span>
     </div>
   `,
   iconSize: [32, 32],

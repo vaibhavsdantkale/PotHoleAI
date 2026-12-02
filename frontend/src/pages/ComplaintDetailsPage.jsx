@@ -14,7 +14,7 @@ import { SeverityBadge, StatusBadge } from '../components/Badges';
 import { PotholeMap } from '../components/PotholeMap';
 import { reportsAPI } from '../services/api';
 import { resolveImageUrl } from '../utils/constants';
-import { pageTransition } from '../animations/variants';
+import { pageTransition, listRowVariants } from '../animations/variants';
 
 export function ComplaintDetailsPage() {
   const { id } = useParams();
@@ -176,8 +176,12 @@ export function ComplaintDetailsPage() {
                 </h3>
                 <div className="space-y-4">
                   {(report.statusHistory || []).map((entry, idx) => (
-                    <div
+                    <motion.div
                       key={entry.id || idx}
+                      custom={idx}
+                      variants={listRowVariants}
+                      initial="hidden"
+                      animate="visible"
                       className="relative pl-5 border-l-2 border-slate-200 pb-1"
                     >
                       <span className="w-2.5 h-2.5 rounded-full bg-[#f97316] absolute -left-[6px] top-1.5" />
@@ -190,7 +194,7 @@ export function ComplaintDetailsPage() {
                       {entry.note && (
                         <p className="text-xs text-slate-600 mt-1.5">{entry.note}</p>
                       )}
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               </div>

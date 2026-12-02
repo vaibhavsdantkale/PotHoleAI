@@ -16,15 +16,22 @@ import { CardSkeleton, TableSkeleton } from '../components/Skeletons';
 import { reportsAPI } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useCountUp } from '../hooks/useCountUp';
-import { staggerContainer, staggerItem, pageTransition } from '../animations/variants';
+import {
+  staggerContainer,
+  staggerItem,
+  pageTransition,
+  cardHover,
+  listRowVariants,
+  scaleIn,
+} from '../animations/variants';
 
 function MetricCard({ label, value, icon: Icon, accent = 'text-[#f97316]' }) {
   const animated = useCountUp(value);
   return (
     <motion.div
       variants={staggerItem}
-      whileHover={{ y: -3 }}
-      className="bg-white rounded-2xl border border-slate-200 p-5 shadow-civic"
+      whileHover={cardHover}
+      className="bg-white rounded-2xl border border-slate-200 p-5 shadow-civic hover:shadow-civic-lg transition-shadow"
     >
       <div className="flex items-center justify-between">
         <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -170,8 +177,15 @@ export function CitizenDashboardPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {reports.slice(0, 5).map((r) => (
-                      <tr key={r.complaintId} className="hover:bg-slate-50/70">
+                    {reports.slice(0, 5).map((r, idx) => (
+                      <motion.tr
+                        key={r.complaintId}
+                        custom={idx}
+                        variants={listRowVariants}
+                        initial="hidden"
+                        animate="visible"
+                        className="hover:bg-slate-50/70 transition-colors"
+                      >
                         <td className="px-5 py-3.5 font-bold text-[#0f2342]">
                           {r.complaintId}
                         </td>
@@ -200,7 +214,7 @@ export function CitizenDashboardPage() {
                             Details &rarr;
                           </Link>
                         </td>
-                      </tr>
+                      </motion.tr>
                     ))}
                   </tbody>
                 </table>

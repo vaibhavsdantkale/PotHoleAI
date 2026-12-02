@@ -6,7 +6,12 @@ import { DashboardLayout } from '../layouts/DashboardLayout';
 import { SeverityBadge, StatusBadge } from '../components/Badges';
 import { TableSkeleton } from '../components/Skeletons';
 import { reportsAPI } from '../services/api';
-import { pageTransition } from '../animations/variants';
+import {
+  pageTransition,
+  staggerContainer,
+  staggerItem,
+  cardHover,
+} from '../animations/variants';
 
 export function MyComplaintsPage() {
   const [reports, setReports] = useState([]);
@@ -85,45 +90,55 @@ export function MyComplaintsPage() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+            className="grid grid-cols-1 md:grid-cols-2 gap-4"
+          >
             {filtered.map((item) => (
-              <Link
+              <motion.div
                 key={item.complaintId}
-                to={`/complaints/${item.complaintId}`}
-                className="bg-white rounded-2xl border border-slate-200 p-5 shadow-civic hover:border-[#f97316] transition-all block"
+                variants={staggerItem}
+                whileHover={cardHover}
               >
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span className="text-xs font-extrabold text-[#0f2342] bg-[#f4f6f9] px-2.5 py-1 rounded-lg">
-                    {item.complaintId}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <SeverityBadge severity={item.severity} size="sm" />
-                    <StatusBadge status={item.status} size="sm" />
+                <Link
+                  to={`/complaints/${item.complaintId}`}
+                  className="bg-white rounded-2xl border border-slate-200 p-5 shadow-civic hover:border-[#f97316] hover:shadow-civic-lg transition-all block"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-xs font-extrabold text-[#0f2342] bg-[#f4f6f9] px-2.5 py-1 rounded-lg">
+                      {item.complaintId}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <SeverityBadge severity={item.severity} size="sm" />
+                      <StatusBadge status={item.status} size="sm" />
+                    </div>
                   </div>
-                </div>
-                <h3 className="text-base font-bold text-[#0f2342] truncate">
-                  {item.roadName}
-                </h3>
-                <p className="text-xs text-slate-500 inline-flex items-center gap-1 mt-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#f97316]" />
-                  {item.area}, {item.city || 'Kalaburagi'}
-                </p>
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                  <span>
-                    Submitted{' '}
-                    {new Date(item.createdAt).toLocaleDateString('en-IN', {
-                      day: '2-digit',
-                      month: 'short',
-                      year: 'numeric',
-                    })}
-                  </span>
-                  <span className="font-semibold text-[#f97316]">
-                    Track Status &rarr;
-                  </span>
-                </div>
-              </Link>
+                  <h3 className="text-base font-bold text-[#0f2342] truncate">
+                    {item.roadName}
+                  </h3>
+                  <p className="text-xs text-slate-500 inline-flex items-center gap-1 mt-1">
+                    <MapPin className="w-3.5 h-3.5 text-[#f97316]" />
+                    {item.area}, {item.city || 'Kalaburagi'}
+                  </p>
+                  <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                    <span>
+                      Submitted{' '}
+                      {new Date(item.createdAt).toLocaleDateString('en-IN', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric',
+                      })}
+                    </span>
+                    <span className="font-semibold text-[#f97316]">
+                      Track Status &rarr;
+                    </span>
+                  </div>
+                </Link>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         )}
       </motion.div>
     </DashboardLayout>

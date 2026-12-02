@@ -20,9 +20,13 @@ import { reportsAPI } from '../services/api';
 import { useCountUp } from '../hooks/useCountUp';
 import {
   fadeInUp,
+  heroContainer,
+  heroItem,
   staggerContainer,
   staggerItem,
   pageTransition,
+  cardHover,
+  EASING,
 } from '../animations/variants';
 
 function StatCounter({ label, value, suffix = '', icon: Icon }) {
@@ -113,11 +117,14 @@ export function LandingPage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-[#0f2342] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-6">
+          <motion.div
+            variants={heroContainer}
+            initial="hidden"
+            animate="visible"
+            className="lg:col-span-7 space-y-6"
+          >
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35 }}
+              variants={heroItem}
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-orange-300"
             >
               <MapPin className="w-3.5 h-3.5 text-[#f97316]" />
@@ -125,9 +132,7 @@ export function LandingPage() {
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.42, delay: 0.06 }}
+              variants={heroItem}
               className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]"
             >
               Smarter Roads.{' '}
@@ -135,9 +140,7 @@ export function LandingPage() {
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.42, delay: 0.14 }}
+              variants={heroItem}
               className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed"
             >
               PotholeAI empowers Kalaburagi citizens to report road damage in seconds using
@@ -146,37 +149,43 @@ export function LandingPage() {
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.42, delay: 0.2 }}
+              variants={heroItem}
               className="flex flex-wrap items-center gap-3.5 pt-2"
             >
-              <Link
-                to="/report"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white font-semibold text-sm sm:text-base shadow-lg transition-all hover:-translate-y-0.5"
-              >
-                <Camera className="w-5 h-5" />
-                Report a Pothole
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/map"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm sm:text-base transition-all"
-              >
-                <MapPin className="w-5 h-5 text-[#f97316]" />
-                Explore Kalaburagi Map
-              </Link>
+              <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}>
+                <Link
+                  to="/report"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white font-semibold text-sm sm:text-base shadow-lg transition-colors"
+                >
+                  <Camera className="w-5 h-5" />
+                  Report a Pothole
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </motion.div>
+              <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }}>
+                <Link
+                  to="/map"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm sm:text-base transition-colors"
+                >
+                  <MapPin className="w-5 h-5 text-[#f97316]" />
+                  Explore Kalaburagi Map
+                </Link>
+              </motion.div>
             </motion.div>
-          </div>
+          </motion.div>
 
           {/* Floating Hero Visual Card */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 16 }}
+            initial={{ opacity: 0, scale: 0.96, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.18 }}
+            transition={{ duration: 0.44, delay: 0.16, ease: EASING }}
             className="lg:col-span-5"
           >
-            <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 space-y-4 shadow-2xl">
+            <motion.div
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
+              className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 space-y-4 shadow-2xl"
+            >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
                   Live AI Road Telemetry
@@ -220,7 +229,7 @@ export function LandingPage() {
                   </span>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -291,12 +300,12 @@ export function LandingPage() {
               <motion.div
                 key={step.num}
                 variants={staggerItem}
-                whileHover={{ y: -4 }}
-                className="bg-white rounded-2xl border border-slate-200 p-6 shadow-civic flex flex-col justify-between"
+                whileHover={cardHover}
+                className="group bg-white rounded-2xl border border-slate-200 p-6 shadow-civic hover:shadow-civic-lg hover:border-[#f97316]/40 transition-shadow flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-11 h-11 rounded-xl bg-[#0f2342] text-white flex items-center justify-center">
+                    <div className="w-11 h-11 rounded-xl bg-[#0f2342] text-white flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
                       <Icon className="w-5 h-5 text-[#f97316]" />
                     </div>
                     <span className="text-2xl font-black text-slate-200">
@@ -334,12 +343,24 @@ export function LandingPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <motion.div
+            variants={fadeInUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+          >
             <div className="lg:col-span-8">
               <PotholeMap reports={recentReports} height="430px" />
             </div>
 
-            <div className="lg:col-span-4 space-y-3">
+            <motion.div
+              variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.15 }}
+              className="lg:col-span-4 space-y-3"
+            >
               <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500">
                 Recent Reports
               </h3>
@@ -350,9 +371,11 @@ export function LandingPage() {
                 </div>
               ) : (
                 recentReports.slice(0, 4).map((item) => (
-                  <div
+                  <motion.div
                     key={item.complaintId}
-                    className="rounded-2xl border border-slate-200 bg-[#f4f6f9]/60 p-4 hover:bg-white hover:shadow-civic transition-all"
+                    variants={staggerItem}
+                    whileHover={{ y: -2 }}
+                    className="rounded-2xl border border-slate-200 bg-[#f4f6f9]/60 p-4 hover:bg-white hover:shadow-civic transition-colors"
                   >
                     <div className="flex items-center justify-between gap-2 mb-1.5">
                       <span className="text-xs font-bold text-[#0f2342]">
@@ -369,11 +392,11 @@ export function LandingPage() {
                       </span>
                       <StatusBadge status={item.status} size="sm" />
                     </div>
-                  </div>
+                  </motion.div>
                 ))
               )}
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 

@@ -15,6 +15,7 @@ import {
   MapPin,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { SPRING_SNAPPY } from '../animations/variants';
 
 export function DashboardLayout({ children, title, subtitle }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -34,7 +35,6 @@ export function DashboardLayout({ children, title, subtitle }) {
     { label: 'Admin Dashboard', to: '/admin', icon: ShieldCheck },
     { label: 'Manage Reports', to: '/admin/reports', icon: ClipboardList },
     { label: 'Live Map', to: '/map', icon: MapIcon },
-    { label: 'Report Pothole', to: '/report', icon: Camera },
     { label: 'Profile', to: '/profile', icon: User },
   ];
 
@@ -45,7 +45,7 @@ export function DashboardLayout({ children, title, subtitle }) {
     navigate('/login');
   };
 
-  const SidebarContent = () => (
+  const SidebarContent = ({ idPrefix = 'desktop' }) => (
     <div className="flex flex-col h-full bg-[#0f2342] text-white">
       <div className="px-5 h-16 flex items-center gap-2.5 border-b border-white/10">
         <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
@@ -83,14 +83,22 @@ export function DashboardLayout({ children, title, subtitle }) {
               key={item.to}
               to={item.to}
               onClick={() => setSidebarOpen(false)}
-              className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
+              className={`relative flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                 active
-                  ? 'bg-[#f97316] text-white shadow-sm'
+                  ? 'text-white'
                   : 'text-slate-300 hover:bg-white/10 hover:text-white'
               }`}
             >
-              <Icon className="w-4 h-4 shrink-0" />
-              {item.label}
+              {active && (
+                <motion.span
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={SPRING_SNAPPY}
+                  className="absolute inset-0 rounded-xl bg-[#f97316] shadow-sm -z-0"
+                />
+              )}
+              <Icon className="w-4 h-4 shrink-0 relative z-10" />
+              <span className="relative z-10">{item.label}</span>
             </Link>
           );
         })}
@@ -140,7 +148,7 @@ export function DashboardLayout({ children, title, subtitle }) {
               >
                 <X className="w-5 h-5" />
               </button>
-              <SidebarContent />
+              <SidebarContent idPrefix="mobile" />
             </motion.aside>
           </div>
         )}
@@ -169,16 +177,18 @@ export function DashboardLayout({ children, title, subtitle }) {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <Link
-              to="/report"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[#f97316] hover:bg-[#ea580c] transition-colors shadow-sm"
-            >
-              <Camera className="w-4 h-4" />
-              <span className="hidden sm:inline">Report Pothole</span>
-              <span className="sm:hidden">Report</span>
-            </Link>
-          </div>
+          {!isAdmin && (
+            <div className="flex items-center gap-2">
+              <Link
+                to="/report"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-[#f97316] hover:bg-[#ea580c] transition-colors shadow-sm"
+              >
+                <Camera className="w-4 h-4" />
+                <span className="hidden sm:inline">Report Pothole</span>
+                <span className="sm:hidden">Report</span>
+              </Link>
+            </div>
+          )}
         </header>
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">

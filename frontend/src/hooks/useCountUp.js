@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export function useCountUp(target, duration = 900) {
+export function useCountUp(target, duration = 750) {
   const [value, setValue] = useState(0);
 
   useEffect(() => {
@@ -10,13 +10,21 @@ export function useCountUp(target, duration = 900) {
       return;
     }
 
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      setValue(end);
+      return;
+    }
+
     let startTimestamp = null;
     let frameId;
 
     const step = (timestamp) => {
       if (!startTimestamp) startTimestamp = timestamp;
       const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
+      const eased = 1 - Math.pow(1 - progress, 4);
       setValue(Math.round(eased * end));
       if (progress < 1) {
         frameId = requestAnimationFrame(step);

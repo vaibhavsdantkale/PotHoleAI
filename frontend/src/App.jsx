@@ -1,5 +1,5 @@
-import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
-import { AnimatePresence, MotionConfig } from 'framer-motion';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
@@ -18,10 +18,8 @@ import { ManageReportsPage } from './pages/ManageReportsPage';
 import { AdminReportDetailsPage } from './pages/AdminReportDetailsPage';
 
 function AnimatedRoutes() {
-  const location = useLocation();
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
+    <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
@@ -39,7 +37,7 @@ function AnimatedRoutes() {
         <Route
           path="/report"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute requireCitizen={true}>
               <ReportPotholePage />
             </ProtectedRoute>
           }
@@ -95,9 +93,8 @@ function AnimatedRoutes() {
           }
         />
 
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </AnimatePresence>
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
 

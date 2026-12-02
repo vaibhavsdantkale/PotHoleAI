@@ -16,7 +16,7 @@ import { PotholeMap } from '../components/PotholeMap';
 import { adminAPI } from '../services/api';
 import { useToast } from '../context/ToastContext';
 import { resolveImageUrl } from '../utils/constants';
-import { pageTransition } from '../animations/variants';
+import { pageTransition, listRowVariants } from '../animations/variants';
 
 export function AdminReportDetailsPage() {
   const { id } = useParams();
@@ -296,8 +296,12 @@ export function AdminReportDetailsPage() {
                 </h3>
                 <div className="space-y-3">
                   {(report.statusHistory || []).map((entry, idx) => (
-                    <div
+                    <motion.div
                       key={entry.id || idx}
+                      custom={idx}
+                      variants={listRowVariants}
+                      initial="hidden"
+                      animate="visible"
                       className="pl-4 border-l-2 border-slate-200 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -309,7 +313,7 @@ export function AdminReportDetailsPage() {
                       {entry.note && (
                         <p className="text-slate-600 mt-1">{entry.note}</p>
                       )}
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               </div>

@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { SEVERITY_CONFIG, STATUS_CONFIG } from '../utils/constants';
+import { EASING } from '../animations/variants';
 
 export function SeverityBadge({ severity, size = 'md' }) {
   const cfg = SEVERITY_CONFIG[severity] || SEVERITY_CONFIG.MEDIUM;
@@ -8,12 +9,20 @@ export function SeverityBadge({ severity, size = 'md' }) {
 
   return (
     <motion.span
-      initial={{ scale: 0.92, opacity: 0 }}
+      key={severity}
+      initial={{ scale: 0.9, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
-      transition={{ duration: 0.2 }}
+      transition={{ duration: 0.22, ease: EASING }}
       className={`inline-flex items-center gap-1.5 rounded-full border ${cfg.bg} ${cfg.text} ${cfg.border} ${sizeClass}`}
     >
-      <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
+      <span className="relative flex h-1.5 w-1.5">
+        {severity === 'HIGH' && (
+          <span
+            className={`animate-ping absolute inline-flex h-full w-full rounded-full ${cfg.dot} opacity-75`}
+          />
+        )}
+        <span className={`relative inline-flex rounded-full h-1.5 w-1.5 ${cfg.dot}`} />
+      </span>
       {cfg.label}
     </motion.span>
   );
@@ -26,12 +35,20 @@ export function StatusBadge({ status, size = 'md' }) {
 
   return (
     <motion.span
-      initial={{ scale: 0.92, opacity: 0 }}
+      key={status}
+      initial={{ scale: 0.9, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
-      transition={{ duration: 0.2 }}
+      transition={{ duration: 0.22, ease: EASING }}
       className={`inline-flex items-center gap-1.5 rounded-full border ${cfg.bg} ${cfg.text} ${cfg.border} ${sizeClass}`}
     >
-      <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
+      <span className="relative flex h-1.5 w-1.5">
+        {status === 'IN_PROGRESS' && (
+          <span
+            className={`animate-ping absolute inline-flex h-full w-full rounded-full ${cfg.dot} opacity-65`}
+          />
+        )}
+        <span className={`relative inline-flex rounded-full h-1.5 w-1.5 ${cfg.dot}`} />
+      </span>
       {cfg.label}
     </motion.span>
   );

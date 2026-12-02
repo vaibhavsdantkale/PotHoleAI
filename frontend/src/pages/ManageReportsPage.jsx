@@ -7,7 +7,7 @@ import { SeverityBadge, StatusBadge } from '../components/Badges';
 import { TableSkeleton } from '../components/Skeletons';
 import { adminAPI } from '../services/api';
 import { ACTIVE_CITY } from '../utils/constants';
-import { pageTransition } from '../animations/variants';
+import { pageTransition, listRowVariants } from '../animations/variants';
 
 export function ManageReportsPage() {
   const [reports, setReports] = useState([]);
@@ -148,8 +148,15 @@ export function ManageReportsPage() {
                       </td>
                     </tr>
                   ) : (
-                    reports.map((r) => (
-                      <tr key={r.complaintId} className="hover:bg-slate-50/70">
+                    reports.map((r, idx) => (
+                      <motion.tr
+                        key={r.complaintId}
+                        custom={idx}
+                        variants={listRowVariants}
+                        initial="hidden"
+                        animate="visible"
+                        className="hover:bg-slate-50/70 transition-colors"
+                      >
                         <td className="px-5 py-3.5 font-bold text-[#0f2342]">
                           {r.complaintId}
                         </td>
@@ -172,12 +179,12 @@ export function ManageReportsPage() {
                         <td className="px-5 py-3.5 text-right">
                           <Link
                             to={`/admin/reports/${r.complaintId}`}
-                            className="inline-flex px-3 py-1.5 rounded-lg bg-[#0f2342] text-white text-xs font-semibold hover:bg-[#1e3a5f]"
+                            className="inline-flex px-3 py-1.5 rounded-lg bg-[#0f2342] text-white text-xs font-semibold hover:bg-[#1e3a5f] transition-colors"
                           >
                             Review
                           </Link>
                         </td>
-                      </tr>
+                      </motion.tr>
                     ))
                   )}
                 </tbody>
